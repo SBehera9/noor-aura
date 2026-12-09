@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor & Aura | Pan-India Luxury Beauty</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FCF9F5',
+                        sand: '#F5EDE4',
+                        terracotta: '#B85D43',
+                        terracottaDark: '#9A4831',
+                        plum: '#3D1A2B',
+                        plumLight: '#57283F',
+                        gold: '#C6A15B',
+                        goldLight: '#E8D5B0',
+                        charcoal: '#241E1C',
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-in': 'slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.6' },
+                            '50%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FCF9F5; }
+        ::-webkit-scrollbar-thumb { background: #D4BFA8; border-radius: 9999px; }
+        .glass-nav {
+            background: rgba(252, 249, 245, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 85% 25%, rgba(198, 161, 91, 0.12) 0%, transparent 50%),
+                              radial-gradient(circle at 15% 80%, rgba(184, 93, 67, 0.08) 0%, transparent 45%);
+        }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-plum text-ivory text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-gold/20">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold animate-pulse-soft"></span>
+            <span>Free Pan-India Delivery on Orders Above <strong class="text-goldLight font-semibold">₹499</strong></span>
+            <span class="hidden sm:inline text-gold/50">|</span>
+            <span class="hidden sm:inline">COD Available Across <strong class="text-goldLight font-semibold">25,000+ Pincodes</strong></span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Left: Mobile Menu & Logo -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 -ml-2 rounded-xl text-plum hover:bg-sand transition" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <a href="#" class="flex flex-col group">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-plum flex items-center gap-1.5 leading-none">
+                            Noor <span class="text-terracotta italic font-normal">&</span> Aura
+                        </span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mt-1 hidden sm:block">Pan-India Luxury Beauty</span>
+                    </a>
+                </div>
+
+                <!-- Center: Desktop Categories -->
+                <nav class="hidden lg:flex items-center justify-center gap-6 xl:gap-8 text-sm font-medium text-stone-700 h-full">
+                    <a href="#bestsellers" onclick="filterCategory('all')" class="hover:text-terracotta transition-colors py-2 border-b-2 border-transparent hover:border-terracotta">Skincare</a>
+                    <a href="#bestsellers" onclick="filterCategory('makeup')" class="hover:text-terracotta transition-colors py-2 border-b-2 border-transparent hover:border-terracotta">Makeup</a>
+                    <a href="#bestsellers" onclick="filterCategory('haircare')" class="hover:text-terracotta transition-colors py-2 border-b-2 border-transparent hover:border-terracotta">Haircare</a>
+                    <a href="#bestsellers" onclick="filterCategory('ayurveda')" class="hover:text-terracotta transition-colors py-2 border-b-2 border-transparent hover:border-terracotta">Ayurveda</a>
+                    <a href="#bestsellers" onclick="filterCategory('bridal')" class="hover:text-terracotta transition-colors py-2 border-b-2 border-transparent hover:border-terracotta">Combos</a>
+                    <a href="#offers" class="text-terracotta font-semibold flex items-center gap-1.5 bg-terracotta/10 px-3 py-1.5 rounded-full hover:bg-terracotta/20 transition-colors ml-2">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Offers
+                    </a>
+                </nav>
+
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                    <div class="relative hidden md:block w-48 xl:w-56 mr-2">
+                        <input type="text" id="search-input" onkeyup="handleSearch(this.value)" placeholder="Search kajal, kumkumadi..." 
+                            class="w-full bg-sand/60 border border-stone-200 rounded-full py-2 pl-9 pr-4 text-xs focus:outline-none focus:border-terracotta focus:bg-white transition-all duration-300">
+                        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2"></i>
+                    </div>
+
+                    <button onclick="showToast('Saved to your Wishlist!')" class="p-2 rounded-full hover:bg-sand text-stone-700 hover:text-terracotta transition-colors relative group hidden sm:flex" aria-label="Wishlist">
+                        <i data-lucide="heart" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    </button>
+
+                    <button onclick="showToast('Sign in with Mobile OTP for Pan-India rewards')" class="p-2 rounded-full hover:bg-sand text-stone-700 hover:text-plum transition-colors hidden sm:flex" aria-label="Account">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+
+                    <button onclick="toggleCart(true)" class="flex items-center gap-2 bg-plum hover:bg-plumLight text-ivory px-3 sm:px-4 py-2 rounded-full transition-colors shadow-sm ml-1 group" aria-label="Open Cart">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-semibold hidden sm:inline">Bag</span>
+                        <span id="cart-badge" class="bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-3 border-t border-stone-200/70 space-y-4">
+                <div class="relative">
+                    <input type="text" onkeyup="handleSearch(this.value)" placeholder="Search products, ingredients..." 
+                        class="w-full bg-sand/80 border border-stone-200 rounded-full py-2.5 pl-9 pr-4 text-sm focus:outline-none focus:border-terracotta focus:bg-white transition">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-3"></i>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+                    <a href="#bestsellers" onclick="filterCategory('skincare'); toggleMobileMenu()" class="p-3 rounded-xl bg-sand/50 hover:bg-sand text-plum transition">Skincare</a>
+                    <a href="#bestsellers" onclick="filterCategory('makeup'); toggleMobileMenu()" class="p-3 rounded-xl bg-sand/50 hover:bg-sand text-plum transition">Makeup</a>
+                    <a href="#bestsellers" onclick="filterCategory('haircare'); toggleMobileMenu()" class="p-3 rounded-xl bg-sand/50 hover:bg-sand text-plum transition">Haircare</a>
+                    <a href="#bestsellers" onclick="filterCategory('ayurveda'); toggleMobileMenu()" class="p-3 rounded-xl bg-sand/50 hover:bg-sand text-plum transition">Ayurveda</a>
+                    <a href="#bestsellers" onclick="filterCategory('bridal'); toggleMobileMenu()" class="p-3 rounded-xl bg-sand/50 hover:bg-sand text-plum transition">Combos</a>
+                    <a href="#offers" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-terracotta/10 hover:bg-terracotta/20 text-terracotta font-semibold transition flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Offers
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-sand via-ivory to-[#F2E3D5] hero-pattern border-b border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-plum/5 border border-plum/15 text-plum text-[11px] sm:text-xs font-semibold tracking-wider uppercase animate-fade-up">
+                        <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse-soft"></span>
+                        Made for Indian Weather & Undertones
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-plum leading-[1.15] animate-fade-up delay-100">
+                        Beauty Crafted for <span class="text-terracotta italic font-medium">Every Indian</span> Skin Tone & Region.
+                    </h1>
+                    <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed animate-fade-up delay-200">
+                        From humid coastal mornings in Mumbai & Bhubaneswar to dry winters in Delhi — experience clinically tested Ayurveda infused with high-pigment, zero-ashiness makeup.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2 animate-fade-up delay-300">
+                        <a href="#bestsellers" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-plum hover:bg-plumLight text-ivory font-semibold text-sm tracking-wide shadow-lg shadow-plum/20 transition-all hover:-translate-y-0.5 text-center">
+                            Shop Bestsellers
+                        </a>
+                        <a href="#skin-selector" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-sand text-plum border border-plum/20 font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2 group">
+                            <i data-lucide="palette" class="w-4 h-4 text-terracotta group-hover:rotate-12 transition-transform"></i>
+                            Find Your Shade
+                        </a>
+                    </div>
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-stone-600 animate-fade-up delay-300">
+                        <div class="flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <span class="w-7 h-7 rounded-full bg-[#E5B89B] border-2 border-white flex items-center justify-center text-[10px] font-bold text-plum shadow-sm">A</span>
+                                <span class="w-7 h-7 rounded-full bg-[#C68B6B] border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm">P</span>
+                                <span class="w-7 h-7 rounded-full bg-[#7A4933] border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm">S</span>
+                            </div>
+                            <span>Loved by <strong>1.8 Lakh+</strong> women</span>
+                        </div>
+                        <div class="flex items-center gap-1 font-semibold text-plum">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i> 4.8/5 Avg Rating
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative animate-fade-up delay-200">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] bg-plum">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/3D1A2B/E8D5B0?text=Noor+%26+Aura+Editorial'"
+                             alt="Indian Luxury Cosmetics Collection" 
+                             class="w-full h-full object-cover object-center opacity-90 hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/80 via-plum/20 to-transparent"></div>
+                        
+                        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-ivory/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-lg border border-gold/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-float">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Festive & Bridal Edit</span>
+                                <h3 class="font-serif text-base sm:text-lg font-bold text-plum leading-tight mt-1">Kumkumadi & 24K Gold Glow Kit</h3>
+                                <p class="text-[11px] text-stone-600 mt-1">Formulated for Wheatish, Olive & Deep Dusky tones</p>
+                            </div>
+                            <button onclick="addToCartById(1)" class="shrink-0 w-full sm:w-auto bg-terracotta hover:bg-terracottaDark text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition shadow hover:scale-105">
+                                Add ₹699
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:flex absolute -top-5 -right-5 w-24 h-24 rounded-full bg-plum text-goldLight border-2 border-gold flex-col items-center justify-center text-center p-2 shadow-xl rotate-12 animate-float">
+                        <span class="text-[9px] uppercase tracking-widest">100%</span>
+                        <span class="font-serif text-sm font-bold leading-tight">Ayurveda + Science</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skin Selector Section -->
+    <section id="skin-selector" class="py-16 bg-ivory border-b border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 animate-fade-up">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Tailored For Bharat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum mt-1">Shop by Skin Tone & Indian Concern</h2>
+                </div>
+                <button onclick="filterCategory('all')" class="text-sm font-semibold text-plum hover:text-terracotta underline underline-offset-4 self-start md:self-auto transition">
+                    Reset Filter & View All
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <button onclick="filterByConcern('shades', this)" class="concern-card group text-left p-5 rounded-2xl bg-white border border-stone-200/90 hover:border-terracotta shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex -space-x-1.5">
+                            <span class="w-6 h-6 rounded-full bg-[#F3D2B3] border border-white shadow-sm"></span>
+                            <span class="w-6 h-6 rounded-full bg-[#D99B72] border border-white shadow-sm"></span>
+                            <span class="w-6 h-6 rounded-full bg-[#A6633C] border border-white shadow-sm"></span>
+                            <span class="w-6 h-6 rounded-full bg-[#68371E] border border-white shadow-sm"></span>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-terracotta transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-plum">Fair to Deep Dusky</h3>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">18+ warm, golden & neutral undertones without grey cast.</p>
+                </button>
+
+                <button onclick="filterByConcern('humid', this)" class="concern-card group text-left p-5 rounded-2xl bg-white border border-stone-200/90 hover:border-terracotta shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+                            <i data-lucide="droplets" class="w-4 h-4"></i>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-terracotta transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-plum">Oily & Humid Weather</h3>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">Sweat-proof, non-comedogenic formulas built for monsoon & coastal heat.</p>
+                </button>
+
+                <button onclick="filterByConcern('bridal', this)" class="concern-card group text-left p-5 rounded-2xl bg-white border border-stone-200/90 hover:border-terracotta shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                            <i data-lucide="crown" class="w-4 h-4"></i>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-terracotta transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-plum">Shaadi & Bridal Glow</h3>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">Saffron, 24K gold & long-wear ceremonial radiance essentials.</p>
+                </button>
+
+                <button onclick="filterByConcern('office', this)" class="concern-card group text-left p-5 rounded-2xl bg-white border border-stone-200/90 hover:border-terracotta shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-rose-50 text-terracotta flex items-center justify-center">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-terracotta transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-plum">Everyday Office Look</h3>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">5-minute breathable SPF compacts, smudge-proof kajal & nude tints.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="bestsellers" class="py-16 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 animate-fade-up">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Pan-India Favorites</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum mt-1">Curated Bestsellers</h2>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2 sm:pb-0">
+                    <button onclick="filterCategory('all')" class="cat-tab active px-4 py-2 rounded-full text-xs font-semibold bg-plum text-ivory transition whitespace-nowrap shadow-sm">All (8)</button>
+                    <button onclick="filterCategory('skincare')" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-sand text-plum hover:bg-stone-200 transition whitespace-nowrap">Skincare</button>
+                    <button onclick="filterCategory('makeup')" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-sand text-plum hover:bg-stone-200 transition whitespace-nowrap">Makeup</button>
+                    <button onclick="filterCategory('ayurveda')" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-sand text-plum hover:bg-stone-200 transition whitespace-nowrap">Ayurveda & Hair</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Pincode Section -->
+    <section id="offers" class="py-16 bg-plum text-ivory relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-12 border-b border-gold/20">
+                <div class="flex flex-col sm:flex-row items-start gap-3 animate-fade-up">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0 text-goldLight">
+                        <i data-lucide="rabbit" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-sm sm:text-base text-goldLight">100% Cruelty-Free</h3>
+                        <p class="text-[11px] text-ivory/70 mt-1 leading-relaxed">PETA-certified vegan & paraben-free formulations.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-start gap-3 animate-fade-up delay-100">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0 text-goldLight">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-sm sm:text-base text-goldLight">Dermatologically Tested</h3>
+                        <p class="text-[11px] text-ivory/70 mt-1 leading-relaxed">Tested across Indian humidity, heat & pollution levels.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-start gap-3 animate-fade-up delay-200">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0 text-goldLight">
+                        <i data-lucide="banknote" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-sm sm:text-base text-goldLight">Cash on Delivery</h3>
+                        <p class="text-[11px] text-ivory/70 mt-1 leading-relaxed">Zero extra COD fee on orders above ₹499 across India.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-start gap-3 animate-fade-up delay-300">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0 text-goldLight">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-sm sm:text-base text-goldLight">Express Delivery</h3>
+                        <p class="text-[11px] text-ivory/70 mt-1 leading-relaxed">2–5 day delivery across 25,000+ Indian pincodes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-2">
+                    <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">Pan-India Logistics</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Check Delivery & COD</h3>
+                    <p class="text-xs sm:text-sm text-ivory/80 leading-relaxed">Enter your 6-digit Indian Pincode (try <button onclick="fillPincode('751001')" class="underline text-goldLight hover:text-white transition">751001</button>, <button onclick="fillPincode('400001')" class="underline text-goldLight hover:text-white transition">400001</button>, or <button onclick="fillPincode('110001')" class="underline text-goldLight hover:text-white transition">110001</button>) to verify speed & Cash on Delivery.</p>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-ivory/10 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-gold/30">
+                        <form onsubmit="checkPincode(event)" class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-goldLight absolute left-3.5 top-3.5"></i>
+                                <input type="text" id="pincode-input" maxlength="6" placeholder="Enter 6-digit Pincode" 
+                                    class="w-full bg-white text-charcoal rounded-xl py-3 pl-10 pr-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold transition">
+                            </div>
+                            <button type="submit" class="bg-terracotta hover:bg-terracottaDark text-white font-semibold px-6 py-3 rounded-xl text-sm transition shadow-md shrink-0 hover:scale-105">
+                                Check
+                            </button>
+                        </form>
+                        <div id="pincode-result" class="mt-3 text-xs sm:text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-16 bg-sand/60 border-b border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 animate-fade-up">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Real Women, Real Stories</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum mt-1">Loved Across India</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 animate-fade-up">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">"Mumbai humidity usually melts my compact in an hour, but the Velvet SPF 30 Compact keeps my T-zone matte all day without looking cakey!"</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-plum">Ananya D.</p>
+                            <p class="text-[10px] sm:text-xs text-stone-500">Mumbai, MH</p>
+                        </div>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-1 rounded-full font-medium">Verified</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 animate-fade-up delay-100">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">"Finally a brand that understands warm olive & dusky Indian skin! The Masala Chai Matte Lipstick is my everyday office staple. Delivered in 2 days!"</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-plum">Subhashree M.</p>
+                            <p class="text-[10px] sm:text-xs text-stone-500">Bhubaneswar, OD</p>
+                        </div>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-1 rounded-full font-medium">Verified</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 animate-fade-up delay-200">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">"Used the Saffron & Kumkumadi Radiance Serum before my sister's wedding in Delhi. Even in dry winter air, my skin had a natural festive glow."</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-plum">Simran K.</p>
+                            <p class="text-[10px] sm:text-xs text-stone-500">New Delhi, NCR</p>
+                        </div>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-1 rounded-full font-medium">Verified</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 animate-fade-up delay-300">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">"The Waterproof Intense Black Kajal survives 10-hour workdays and Bengaluru traffic without smudging once. Love the clean Ayurvedic ingredients."</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-plum">Kavya N.</p>
+                            <p class="text-[10px] sm:text-xs text-stone-500">Bengaluru, KA</p>
+                        </div>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-1 rounded-full font-medium">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-ivory/80 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <span class="font-serif text-2xl font-bold text-white">Noor <span class="text-gold italic font-normal">&</span> Aura</span>
+                    <p class="text-xs leading-relaxed text-ivory/70">
+                        Celebrating India's diverse beauty heritage with clean, dermatologically tested cosmetics crafted for every skin tone from Kashmir to Kanyakumari.
+                    </p>
+                    <div class="flex items-center gap-2 pt-1 flex-wrap">
+                        <span class="px-2.5 py-1 bg-white/10 rounded text-[10px] font-medium">UPI</span>
+                        <span class="px-2.5 py-1 bg-white/10 rounded text-[10px] font-medium">RuPay</span>
+                        <span class="px-2.5 py-1 bg-white/10 rounded text-[10px] font-medium">Visa/MC</span>
+                        <span class="px-2.5 py-1 bg-terracotta/40 text-goldLight rounded text-[10px] font-medium">COD</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-white font-semibold mb-4 text-sm">Shop Categories</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#bestsellers" class="hover:text-goldLight transition">Ayurvedic Skincare</a></li>
+                        <li><a href="#bestsellers" class="hover:text-goldLight transition">Lipsticks for Indian Skin</a></li>
+                        <li><a href="#bestsellers" class="hover:text-goldLight transition">Kajal & Eye Makeup</a></li>
+                        <li><a href="#bestsellers" class="hover:text-goldLight transition">Bridal & Festive Kits</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-white font-semibold mb-4 text-sm">Customer Care</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#offers" class="hover:text-goldLight transition">Track Your Order (Pan-India)</a></li>
+                        <li><a href="#skin-selector" class="hover:text-goldLight transition">Free Shade Match Consultation</a></li>
+                        <li><a href="#offers" class="hover:text-goldLight transition">7-Day Easy Returns</a></li>
+                        <li><a href="#offers" class="hover:text-goldLight transition">Shipping & COD Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-white font-semibold mb-4 text-sm">Join the Noor Club</h4>
+                    <p class="text-xs text-ivory/70 mb-3">Get flat ₹150 OFF on your first order + early access to festive launches.</p>
+                    <form onsubmit="event.preventDefault(); showToast('Welcome to Noor Club! Code NOOR150 copied.')" class="flex gap-2">
+                        <input type="email" required placeholder="Your email address" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-gold transition">
+                        <button type="submit" class="bg-gold hover:bg-goldLight text-plum font-bold px-4 py-2.5 rounded-xl text-xs transition shrink-0">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] sm:text-xs text-ivory/50 text-center sm:text-left">
+                <p>© 2026 Noor & Aura Cosmetics Pvt. Ltd. Proudly Made in India.</p>
+                <p>FSSAI & CDSCO Certified Formulations</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <button onclick="showToast('Connecting to Noor & Aura WhatsApp Beauty Expert...')" 
+        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition-all transform hover:scale-105 animate-float"
+        aria-label="WhatsApp Support">
+        <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+        <span class="hidden sm:inline">WhatsApp Shade Help</span>
+    </button>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs transition-opacity"></div>
+        
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-ivory shadow-2xl flex flex-col animate-slide-in">
+            <div class="p-5 bg-plum text-ivory flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-goldLight"></i>
+                    <h3 class="font-serif text-xl font-bold">Your Beauty Bag</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="shipping-progress-bar" class="bg-sand px-5 py-3 border-b border-stone-200 text-xs"></div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+            <div class="p-5 bg-white border-t border-stone-200 space-y-3">
+                <div class="flex justify-between text-xs text-stone-500">
+                    <span>Pan-India Delivery</span>
+                    <span id="cart-shipping-text" class="font-semibold text-emerald-700">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-plum">
+                    <span>Total Payable (incl. GST)</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button onclick="handleCheckout()" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2 hover:scale-[1.02]">
+                    <span>Proceed to Checkout</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeQuickView()" class="fixed inset-0 bg-charcoal/65 backdrop-blur-xs"></div>
+        <div id="quick-view-content" class="relative bg-ivory rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gold/30 z-10 animate-fade-up"></div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const products = [
+            {
+                id: 1, name: "Saffron & Kumkumadi Radiance Serum", category: "skincare", concern: ["bridal", "shades"],
+                price: 699, mrp: 899, rating: 4.9, reviews: 412, tag: "Bestseller",
+                shades: ["#E8A85A"], shadeNames: ["Pure Kashmiri Kesar"],
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80",
+                description: "Infused with authentic Pampore Saffron, 24 Ayurvedic herbs, and Niacinamide to visibly brighten uneven Indian skin tones and fade dark spots."
+            },
+            {
+                id: 2, name: "Waterproof Kajal Intense Black", category: "makeup", concern: ["office", "humid"],
+                price: 249, mrp: 325, rating: 4.8, reviews: 890, tag: "24Hr Smudge-Proof",
+                shades: ["#141414", "#2B1E16"], shadeNames: ["Kohl Midnight", "Espresso Brown"],
+                image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=600&q=80",
+                description: "Enriched with Castor Oil & Camphor for soothing wear. Built to withstand Indian monsoon humidity and long office hours without budging."
+            },
+            {
+                id: 3, name: "Matte Liquid Lipstick - Masala Chai", category: "makeup", concern: ["shades", "office"],
+                price: 449, mrp: 599, rating: 4.9, reviews: 634, tag: "Top Shade",
+                shades: ["#9E473B", "#7B2D3B", "#B86B52", "#5C232A"], shadeNames: ["Masala Chai", "Rani Plum", "Terracotta Nude", "Paan Maroon"],
+                image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80",
+                description: "Weightless transfer-proof matte liquid lipstick specially calibrated for wheatish, olive, and deep dusky Indian undertones."
+            },
+            {
+                id: 4, name: "Haldi & Chandan Ubtan Face Wash", category: "ayurveda", concern: ["bridal", "humid"],
+                price: 329, mrp: 399, rating: 4.7, reviews: 518, tag: "De-Tan Formula",
+                shades: ["#DFA63B"], shadeNames: ["Mysore Sandalwood"],
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80",
+                description: "Gentle soap-free cleanser with Kasturi Haldi, Mysore Sandalwood & Chickpea flour to remove sun tan and pollution without drying skin."
+            },
+            {
+                id: 5, name: "Rosewater & Hyaluronic Hydrating Mist", category: "skincare", concern: ["humid", "office"],
+                price: 399, mrp: 499, rating: 4.8, reviews: 320, tag: "Kannauj Rose",
+                shades: ["#F4C2C2"], shadeNames: ["Damask Rose"],
+                image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80",
+                description: "Steam-distilled Kannauj Rosewater boosted with multi-molecular Hyaluronic Acid for instant cooling hydration in hot Indian summers."
+            },
+            {
+                id: 6, name: "Velvet Compact Powder with SPF 30", category: "makeup", concern: ["shades", "office", "humid"],
+                price: 499, mrp: 649, rating: 4.8, reviews: 475, tag: "Zero White Cast",
+                shades: ["#ECC6A2", "#D49B6A", "#B27445", "#854E2B"], shadeNames: ["01 Ivory Silk", "02 Warm Honey", "03 Golden Almond", "04 Rich Espresso"],
+                image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80",
+                description: "Oil-absorbing micro-fine compact with PA+++ UV protection that blurs pores and matches warm Indian undertones seamlessly."
+            },
+            {
+                id: 7, name: "Bhringraj & Amla Hair Elixir", category: "ayurveda", concern: ["bridal"],
+                price: 549, mrp: 699, rating: 4.9, reviews: 389, tag: "Cold-Pressed",
+                shades: ["#4A5D23"], shadeNames: ["Herbal Infusion"],
+                image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80",
+                description: "Traditional Tel Pak Vidhi scalp oil with Bhringraj, Amla, and Curry Leaves to combat hard-water hair fall and boost shine."
+            },
+            {
+                id: 8, name: "Bridal 24K Gold Illuminating Primer", category: "makeup", concern: ["bridal", "shades"],
+                price: 799, mrp: 999, rating: 4.9, reviews: 276, tag: "Shaadi Special",
+                shades: ["#D8B268"], shadeNames: ["Champagne Gold"],
+                image: "https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=600&q=80",
+                description: "Silicone-free grip primer infused with real 24K gold flakes and squalane for a lit-from-within bridal base that lasts 12+ hours."
+            }
+        ];
+
+        // --- STATE ---
+        let cart = [
+            { ...products[0], qty: 1, selectedShade: products[0].shadeNames[0] },
+            { ...products[2], qty: 1, selectedShade: products[2].shadeNames[0] }
+        ];
+
+        let currentCategory = 'all';
+
+        // --- INIT ---
+        window.onload = function() {
+            renderProducts(products);
+            updateCartUI();
+            lucide.createIcons();
+        };
+
+        // --- MOBILE MENU ---
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts(list) {
+            const grid = document.getElementById('product-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-500 animate-fade-up">No products matched your filter. Try resetting filters!</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map((product, index) => {
+                const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+                const swatchesHTML = product.shades.map((hex, idx) => `
+                    <span title="${product.shadeNames[idx]}" class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-stone-300 shadow-xs inline-block" style="background-color: ${hex}"></span>
+                `).join('');
+
+                return `
+                <div class="group bg-white rounded-2xl sm:rounded-3xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between animate-fade-up" style="animation-delay: ${index * 50}ms">
+                    <div>
+                        <div class="relative aspect-[4/4] bg-sand overflow-hidden">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/400x400/F5EDE4/3D1A2B?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            
+                            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-plum/90 backdrop-blur-xs text-goldLight text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-1 sm:px-3 sm:py-1.5 rounded-full">
+                                ${product.tag}
+                            </span>
+
+                            <button onclick="openQuickView(${product.id})" 
+                                class="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 bg-white/95 hover:bg-plum hover:text-white text-plum text-[10px] sm:text-xs font-semibold py-2 rounded-lg sm:rounded-xl shadow-md opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all flex items-center justify-center gap-1.5 duration-300">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Quick View
+                            </button>
+                        </div>
+
+                        <div class="p-3 sm:p-5">
+                            <div class="flex items-center justify-between text-[10px] sm:text-xs mb-1.5">
+                                <div class="flex items-center gap-1 font-semibold text-charcoal">
+                                    <i data-lucide="star" class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-gold text-gold"></i>
+                                    <span>${product.rating}</span>
+                                    <span class="text-stone-400 font-normal">(${product.reviews})</span>
+                                </div>
+                                <div class="flex items-center gap-1">${swatchesHTML}</div>
+                            </div>
+
+                            <h3 onclick="openQuickView(${product.id})" class="font-serif font-bold text-sm sm:text-lg text-plum leading-tight sm:leading-snug cursor-pointer hover:text-terracotta transition line-clamp-2 mt-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-[10px] sm:text-[11px] text-stone-500 mt-1">${product.shadeNames[0]}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-3 sm:px-5 pb-3 sm:pb-5 pt-1 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-baseline gap-1 sm:gap-1.5">
+                                <span class="text-sm sm:text-lg font-bold text-plum">₹${product.price}</span>
+                                <span class="text-[10px] sm:text-xs text-stone-400 line-through">₹${product.mrp}</span>
+                            </div>
+                            <span class="text-[9px] sm:text-[10px] font-semibold text-emerald-700">${discount}% OFF</span>
+                        </div>
+
+                        <button onclick="addToCartById(${product.id})" 
+                            class="bg-terracotta hover:bg-terracottaDark active:scale-95 text-white p-2 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold transition shadow-sm flex items-center gap-1 sm:gap-1.5 hover:scale-105">
+                            <i data-lucide="plus" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i> <span class="hidden sm:inline">Add</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- FILTERING ---
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.classList.remove('bg-plum', 'text-ivory', 'shadow-sm');
+                btn.classList.add('bg-sand', 'text-plum');
+            });
+            if (event && event.target && event.target.classList.contains('cat-tab')) {
+                event.target.classList.remove('bg-sand', 'text-plum');
+                event.target.classList.add('bg-plum', 'text-ivory', 'shadow-sm');
+            }
+
+            let filtered = products;
+            if (cat === 'all') filtered = products;
+            else if (cat === 'haircare') filtered = products.filter(p => p.id === 7);
+            else if (cat === 'bridal') filtered = products.filter(p => p.concern.includes('bridal'));
+            else filtered = products.filter(p => p.category === cat);
+
+            renderProducts(filtered);
+        }
+
+        function filterByConcern(concern, element) {
+            document.querySelectorAll('.concern-card').forEach(c => c.classList.remove('ring-2', 'ring-terracotta', 'bg-sand/40'));
+            element.classList.add('ring-2', 'ring-terracotta', 'bg-sand/40');
+            const filtered = products.filter(p => p.concern.includes(concern));
+            renderProducts(filtered);
+            document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSearch(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                renderProducts(products);
+                return;
+            }
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(q) || 
+                p.description.toLowerCase().includes(q) ||
+                p.shadeNames.some(s => s.toLowerCase().includes(q))
+            );
+            renderProducts(filtered);
+        }
+
+        // --- QUICK VIEW ---
+        function openQuickView(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('quick-view-content');
+
+            const shadeButtons = p.shades.map((hex, idx) => `
+                <button onclick="selectModalShade(this, '${p.shadeNames[idx]}')" 
+                    class="shade-opt flex items-center gap-2 px-2.5 py-1.5 rounded-full border ${idx === 0 ? 'border-plum bg-sand' : 'border-stone-200'} text-[11px] font-medium transition hover:border-plum">
+                    <span class="w-3 h-3 rounded-full border border-stone-300" style="background-color:${hex}"></span>
+                    <span>${p.shadeNames[idx]}</span>
+                </button>
+            `).join('');
+
+            content.innerHTML = `
+                <button onclick="closeQuickView()" class="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-plum hover:text-white text-plum shadow transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="bg-sand aspect-[4/3] md:aspect-auto">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 sm:p-8 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">${p.tag}</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-plum mt-1 leading-tight">${p.name}</h3>
+                            <div class="flex items-center gap-2 mt-2 text-[11px]">
+                                <span class="flex items-center gap-1 font-bold text-charcoal">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold text-gold"></i> ${p.rating}
+                                </span>
+                                <span class="text-stone-400">(${p.reviews} Reviews)</span>
+                            </div>
+                            <div class="flex items-baseline gap-2 mt-3">
+                                <span class="text-xl sm:text-2xl font-bold text-plum">₹${p.price}</span>
+                                <span class="text-xs text-stone-400 line-through">₹${p.mrp}</span>
+                                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Incl. GST</span>
+                            </div>
+                            <p class="text-xs text-stone-600 mt-3 leading-relaxed">${p.description}</p>
+                            
+                            <div class="mt-4">
+                                <p class="text-[11px] font-bold text-plum mb-2">Shade: <span id="modal-selected-shade" class="font-normal text-stone-600">${p.shadeNames[0]}</span></p>
+                                <div class="flex flex-wrap gap-1.5">${shadeButtons}</div>
+                            </div>
+                        </div>
+
+                        <button onclick="addToCartFromModal(${p.id})" class="w-full py-3 rounded-full bg-plum hover:bg-plumLight text-ivory font-semibold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4 text-goldLight"></i>
+                            <span>Add to Bag — ₹${p.price}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function selectModalShade(btn, shadeName) {
+            document.querySelectorAll('.shade-opt').forEach(b => b.classList.remove('border-plum', 'bg-sand'));
+            btn.classList.add('border-plum', 'bg-sand');
+            document.getElementById('modal-selected-shade').innerText = shadeName;
+        }
+
+        function addToCartFromModal(id) {
+            const shade = document.getElementById('modal-selected-shade').innerText;
+            addToCartById(id, shade);
+            closeQuickView();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- CART LOGIC ---
+        function addToCartById(id, shadeOverride = null) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const shade = shadeOverride || product.shadeNames[0];
+            const existing = cart.find(item => item.id === id && item.selectedShade === shade);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1, selectedShade: shade });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to bag!`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').innerText = totalItems;
+
+            const progressEl = document.getElementById('shipping-progress-bar');
+            const shippingText = document.getElementById('cart-shipping-text');
+            
+            if (subtotal >= 499) {
+                progressEl.innerHTML = `<div class="flex items-center gap-2 text-emerald-800 font-semibold"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> FREE Pan-India Delivery Unlocked!</div>`;
+                shippingText.innerText = "FREE";
+                shippingText.className = "font-semibold text-emerald-700";
+            } else if (subtotal > 0) {
+                const diff = 499 - subtotal;
+                progressEl.innerHTML = `<div class="text-plum font-medium">Add <strong>₹${diff}</strong> more for <strong>FREE Delivery</strong>!</div>`;
+                shippingText.innerText = "₹49";
+                shippingText.className = "font-semibold text-charcoal";
+            } else {
+                progressEl.innerHTML = `<div class="text-stone-600">Free delivery on orders above ₹499.</div>`;
+                shippingText.innerText = "₹0";
+            }
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3 animate-fade-up">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 text-stone-300 mx-auto"></i>
+                        <p class="font-serif text-lg font-bold text-plum">Your bag is empty</p>
+                        <p class="text-xs text-stone-500">Explore Ayurvedic serums, kajals & lipsticks.</p>
+                    </div>`;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3 bg-white p-3 rounded-2xl border border-stone-200/80 shadow-2xs animate-fade-up" style="animation-delay: ${idx * 50}ms">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-sand shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif font-bold text-xs sm:text-sm text-plum truncate">${item.name}</h4>
+                            <p class="text-[10px] text-stone-500">${item.selectedShade}</p>
+                            <div class="flex items-center justify-between mt-2.5">
+                                <span class="font-bold text-xs sm:text-sm text-charcoal">₹${item.price * item.qty}</span>
+                                <div class="flex items-center gap-2 bg-sand rounded-lg px-2 py-0.5">
+                                    <button onclick="updateQuantity(${idx}, -1)" class="text-plum font-bold px-1 hover:text-terracotta">-</button>
+                                    <span class="text-[11px] font-bold min-w-[14px] text-center">${item.qty}</span>
+                                    <button onclick="updateQuantity(${idx}, 1)" class="text-plum font-bold px-1 hover:text-terracotta">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const finalTotal = subtotal > 0 && subtotal < 499 ? subtotal + 49 : subtotal;
+            document.getElementById('cart-total').innerText = `₹${finalTotal}`;
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) drawer.classList.remove('hidden');
+            else drawer.classList.add('hidden');
+        }
+
+        function handleCheckout() {
+            if (cart.length === 0) {
+                showToast('Please add items to your bag first!');
+                return;
+            }
+            toggleCart(false);
+            showToast('Proceeding to Razorpay / UPI & COD Checkout...');
+        }
+
+        // --- PINCODE ---
+        const knownPincodes = {
+            "751001": { city: "Bhubaneswar, OD", days: "2-3 Days", cod: true },
+            "400001": { city: "Mumbai, MH", days: "1-2 Days (Express)", cod: true },
+            "110001": { city: "New Delhi, NCR", days: "1-2 Days (Express)", cod: true },
+            "560001": { city: "Bengaluru, KA", days: "2 Days (Express)", cod: true },
+            "700001": { city: "Kolkata, WB", days: "2-3 Days", cod: true },
+            "600001": { city: "Chennai, TN", days: "2-3 Days", cod: true }
+        };
+
+        function fillPincode(code) {
+            document.getElementById('pincode-input').value = code;
+            checkPincode(new Event('submit'));
+        }
+
+        function checkPincode(e) {
+            e.preventDefault();
+            const input = document.getElementById('pincode-input').value.trim();
+            const resultDiv = document.getElementById('pincode-result');
+            resultDiv.classList.remove('hidden');
+
+            if (!/^[1-9][0-9]{5}$/.test(input)) {
+                resultDiv.innerHTML = `<span class="text-rose-300 text-xs font-medium">Please enter a valid 6-digit Pincode.</span>`;
+                return;
+            }
+
+            const info = knownPincodes[input] || {
+                city: `Pincode ${input} (Serviceable)`,
+                days: "3-5 Business Days",
+                cod: true
+            };
+
+            resultDiv.innerHTML = `
+                <div class="bg-emerald-950/60 border border-emerald-400/30 rounded-xl p-3 text-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 animate-fade-up">
+                    <div>
+                        <p class="font-semibold text-white text-xs">Deliverable to ${info.city}</p>
+                        <p class="text-[10px] text-emerald-200/90">Est. Delivery: <strong>${info.days}</strong> • COD: <strong>Available</strong></p>
+                    </div>
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full font-semibold self-start sm:self-center">✓ Verified</span>
+                </div>
+            `;
+        }
+
+        // --- TOAST ---
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-plum text-ivory border border-gold/40 px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300 animate-fade-up max-w-xs";
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold shrink-0"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
